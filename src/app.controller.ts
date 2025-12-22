@@ -1,4 +1,12 @@
-import { Body, Controller, Post, HttpCode, HttpStatus } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Post,
+  HttpCode,
+  HttpStatus,
+  Get,
+  Param,
+} from '@nestjs/common';
 import { AppService } from './app.service';
 import { ContactDto } from './dto/contact.dto';
 
@@ -19,5 +27,11 @@ export class AppController {
     } catch (error) {
       throw error;
     }
+  }
+  
+  @Get()
+  @HttpCode(HttpStatus.OK)
+  async getTest() {
+    return 'Hello World';
   }
 }
