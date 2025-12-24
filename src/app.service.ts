@@ -3,7 +3,7 @@ import { ConfigService } from '@nestjs/config';
 import * as nodemailer from 'nodemailer';
 import * as fs from 'fs';
 import * as path from 'path';
-import * as hbs from 'hbs';
+import * as Handlebars from 'handlebars';
 import { ContactDto } from './dto/contact.dto';
 
 @Injectable()
@@ -27,7 +27,7 @@ export class AppService {
       'contact-email.hbs',
     );
     const templateSource = fs.readFileSync(templatePath, 'utf-8');
-    const template = hbs.compile(templateSource);
+    const template = Handlebars.compile(templateSource);
     const htmlContent = template(contactData);
 
     const mailOptions = {
