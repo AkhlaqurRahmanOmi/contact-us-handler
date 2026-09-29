@@ -39,4 +39,24 @@ export class AppService {
 
     await this.transporter.sendMail(mailOptions);
   }
+
+  async sendContactEmailVikingBoat(contactData: ContactDto): Promise<void> {
+    const templatePath = path.join(
+      process.cwd(),
+      'templates',
+      'contact-email.hbs',
+    );
+    const templateSource = fs.readFileSync(templatePath, 'utf-8');
+    const template = Handlebars.compile(templateSource);
+    const htmlContent = template(contactData);
+
+    const mailOptions = {
+      from: this.configService.get<string>('SENDER_EMAIL'),
+      to: this.configService.get<string>('RECIVER_EMAIL_VIKINGS'),
+      subject: `New Contact Form Submission from ${contactData.name}`,
+      html: htmlContent,
+    };
+
+    await this.transporter.sendMail(mailOptions);
+  }
 }
